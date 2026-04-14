@@ -1,0 +1,36 @@
+info:
+  name: SIGN-UP
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{proxy}}/app/v1/api-general/signup"
+  body:
+    type: json
+    data: |-
+      {
+          "param0": "true", /**debug{boolean}*/
+          "param1": "",
+          "param2": {
+              "object": "APP_SIGNUP_USER",
+              "data": [
+                  {
+                      "pegawai_id": "1",
+                      "username": "admins",
+                      "password": "1234",
+                      "confirmPassword": "1234",
+                      "name": "Admins System's",
+                      "email": "admins@gmail.com"
+                  }
+              ]
+          },
+          "param3": "v1.1.001"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

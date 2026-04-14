@@ -1,0 +1,29 @@
+info:
+  name: REFRESHTOKEN
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{proxy}}/app/v1/api-general/refreshtoken"
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{refreshtokenapp}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.body;
+
+        bru.setVar("tokenapp", body.data[0].access_token);
+        bru.setVar("refreshtokenapp", body.data[0].refresh_token);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

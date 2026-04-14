@@ -1,0 +1,14 @@
+name: cp-dev
+variables:
+  - name: proxy
+    value: http://127.0.0.1:7000
+  - name: tokenapp
+    value: ""
+  - name: refreshtokenapp
+    value: ""
+  - name: tokendata
+    value: ""
+  - name: resettoken
+    value: ""
+  - name: logging
+    value: ""

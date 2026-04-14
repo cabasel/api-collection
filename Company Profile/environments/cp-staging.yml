@@ -1,0 +1,14 @@
+name: cp-staging
+variables:
+  - name: proxy
+    value: http://103.166.157.111:7000
+  - name: tokenapp
+    value: ""
+  - name: refreshtokenapp
+    value: ""
+  - name: tokendata
+    value: ""
+  - name: resettoken
+    value: ""
+  - name: logging
+    value: ""

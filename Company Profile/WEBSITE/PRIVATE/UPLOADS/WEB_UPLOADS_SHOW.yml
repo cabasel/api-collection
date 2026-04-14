@@ -1,0 +1,36 @@
+info:
+  name: WEB_UPLOADS_SHOW
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{proxy}}/web/v1/api/read"
+  headers:
+    - name: x-token
+      value: "{{tokendata}}"
+  body:
+    type: json
+    data: |-
+      {
+          "param0": "true", /**debug{boolean}*/
+          "param1": "",
+          "param2": {
+              "object": "WEB_UPLOADS_SHOW",
+              "data": [
+                  {
+                      "id": "1"
+                  }
+              ]
+          },
+          "param3": "v1.1.001"
+      }
+  auth:
+    type: bearer
+    token: "{{tokenapp}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

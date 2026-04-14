@@ -1,0 +1,35 @@
+info:
+  name: RESET
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{proxy}}/app/v1/api/reset"
+  body:
+    type: json
+    data: |-
+      {
+          "param0": "false", /**debug{boolean}*/
+          "param1": "",
+          "param2": {
+              "object": "APP_RESET_USER",
+              "data": [
+                  {
+                      "resettoken": "{{resettoken}}",
+                      "password": "12345",
+                      "confirmPassword": "12345"
+                  }
+              ]
+          },
+          "param3": "v1.1.001"
+      }
+  auth:
+    type: bearer
+    token: "{{tokenapp}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

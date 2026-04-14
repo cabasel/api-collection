@@ -1,0 +1,43 @@
+info:
+  name: SIGN-IN
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{proxy}}//app/v1/api-general/signin"
+  body:
+    type: json
+    data: |-
+      {
+        "param0": "true", /**debug{boolean}*/
+        "param1": "",
+        "param2": {
+          "object": "APP_SIGNIN_USER",
+          "data": [
+            {
+              "username": "users",
+              "password": "1234"
+            }
+          ]
+        },
+        "param3": "v1.1.001"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.body;
+
+        bru.setVar("tokenapp", body.data[0].access_token);
+        bru.setVar("refreshtokenapp", body.data[0].refresh_token);
+        bru.setVar("tokendata", body.data[0].token);
+        bru.setVar("logging", body.data[0].logging);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

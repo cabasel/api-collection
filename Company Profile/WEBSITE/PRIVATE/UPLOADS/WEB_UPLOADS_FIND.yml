@@ -1,0 +1,47 @@
+info:
+  name: WEB_UPLOADS_FIND
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{proxy}}/web/v1/api/read"
+  headers:
+    - name: x-token
+      value: "{{tokendata}}"
+  body:
+    type: json
+    data: |-
+      {
+        "param0": "true", /**debug{boolean}*/
+        "param1": "",
+        "param2": {
+          "object": "WEB_UPLOADS_FIND",
+          "data": [
+            {
+              "xoffset": "0",
+              "xlimit": "10",
+              "xfilter1": "1",
+              "xfilter2": "",
+              "xfilter3": "",
+              "xfilter4": "",
+              "xfilter5": "",
+              "xfilter6": "",
+              "xfilter7": "",
+              "xfilter8": "",
+              "xfilter9": "",
+              "xorder1": ""
+            }
+          ]
+        },
+        "param3": "v1.1.001"
+      }
+  auth:
+    type: bearer
+    token: "{{tokenapp}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

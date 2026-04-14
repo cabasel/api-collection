@@ -1,0 +1,41 @@
+info:
+  name: FORGOT
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{proxy}}/app/v1/api-general/forgot"
+  body:
+    type: json
+    data: |-
+      {
+          "param0": "false", /**debug{boolean}*/
+          "param1": "",
+          "param2": {
+              "object": "APP_FORGOT_USER",
+              "data": [
+                  {
+                      "username": "admin"
+                  }
+              ]
+          },
+          "param3": "v1.1.001"
+      }
+  auth:
+    type: bearer
+    token: "{{tokenapp}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.body;
+
+        bru.setVar("resettoken", body.data[0].reset_token);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
